@@ -35,16 +35,15 @@ import (
 //go:embed schema/*.cue
 var schemaFS embed.FS
 
-const calver = "2026.182.0440"
-
 // NewProvider returns the examplestructkind provider.
 func NewProvider() pb.ProviderServer { return &provider{} }
 
 // NewMeta advertises the STRUCTURAL kind capability (Class "kind", word "examplestructkind",
 // Structural:true) via sdk.NewMeta → BuildCapabilities — the F5 flag that makes the host fold
 // its OpLoad reply into uf.Deploy.
+// The release Describe serves is the one the build injects (D-PLUG-3).
 func NewMeta() pb.PluginMetaServer {
-	return sdk.NewMeta(calver,
+	return sdk.NewMeta(
 		[]sdk.ProvidedCapability{{Class: "kind", Word: "examplestructkind", InputDef: "#ExamplestructkindInput", Structural: true}},
 		schemaFS)
 }
